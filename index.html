@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111a3d">
+<title>Cinco Piedras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Passion+One:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--cielo:#24346f;--cerro:#1a2654;--noche:#111a3d;--hueso:#f3f1ea;--rojo:#c8372d;--sol:#ffc145;
+  --titulo:"Passion One","Arial Narrow",sans-serif;--texto:"Barlow",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%;background:var(--cielo)}
+::selection{background:var(--sol);color:var(--noche)}
+body{font:500 18px/1.45 var(--texto);color:var(--hueso);overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+#valle{position:fixed;left:0;bottom:0;width:100%;height:38vh;z-index:-1}
+button,input{font:inherit;color:inherit;touch-action:manipulation}
+button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;transition:transform .12s cubic-bezier(.23,1,.32,1)}
+button:active{transform:scale(.97)}
+#app{max-width:480px;min-height:100dvh;margin:auto;display:flex;flex-direction:column}
+#marcador{position:sticky;top:0;z-index:5;background:var(--noche);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;
+  display:flex;justify-content:space-between;align-items:center;font:700 24px/1 var(--titulo);
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#piedras{display:flex;gap:7px}
+#piedras i{width:24px;height:20px;border:2px solid #8793c4;border-radius:55% 45% 50% 50%/60% 55% 45% 40%}
+#piedras i.si{background:var(--sol);border-color:var(--sol)}
+main{flex:1;padding:24px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px}
+h1{font:700 60px/.9 var(--titulo);text-wrap:balance}
+h2{font:700 36px/1 var(--titulo);text-wrap:balance}
+p{text-wrap:pretty}
+.boton{border:0;border-radius:10px;background:var(--sol);color:var(--noche);font:700 25px/1.1 var(--titulo);padding:15px 20px;min-height:56px;width:100%}
+.abajo{margin-top:auto}
+.boton.sec{background:var(--cerro);color:var(--hueso);border:2px solid var(--hueso);font-size:21px;min-height:48px;padding:10px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.goliat{width:min(220px,28dvh);height:auto;align-self:center;display:block;margin:auto 0}
+.tarjeta{background:var(--hueso);color:var(--noche);border-radius:14px;padding:22px 20px;font:700 21px/1.4 var(--texto);animation:sacar .3s cubic-bezier(.23,1,.32,1)}
+@keyframes sacar{from{transform:translateY(30px);opacity:0}}
+.campo{width:100%;border:3px solid var(--hueso);border-radius:10px;background:var(--noche);color:var(--hueso);
+  font:700 28px/1 var(--titulo);padding:14px;text-align:center;text-transform:uppercase;caret-color:var(--sol)}
+form{display:flex;flex-direction:column;gap:12px}
+.aviso{min-height:26px;font-weight:700;text-align:center}
+.ayuda{background:var(--noche);border-radius:10px;padding:12px 14px}
+canvas{width:100%;border-radius:12px;display:block;touch-action:none}
+.opciones{display:grid;gap:10px}
+.opcion{border:2px solid var(--hueso);background:var(--noche);border-radius:10px;padding:12px 14px;min-height:52px;font-weight:700;text-align:left}
+.opcion.mal{background:var(--rojo)}
+.trivia .opcion.mal{opacity:.55;text-decoration:line-through}
+.opcion.ok{background:var(--sol);color:var(--noche);border-color:var(--sol)}
+.dichos{display:grid;gap:10px;padding:0;list-style:none}
+.dichos li{background:var(--hueso);color:var(--noche);border-radius:10px;padding:12px 14px;font-weight:700}
+.frase{display:flex;flex-wrap:wrap;gap:10px 14px}
+.palabra{display:flex;gap:3px}
+.simb{width:min(36px,calc((100vw - 68px)/9));border:0;border-radius:6px;background:var(--noche);padding:4px 0;text-align:center}
+.simb svg{width:18px;height:18px;display:block;margin:2px auto 0;fill:currentColor}
+.simb b{display:block;font:700 23px/26px var(--titulo);height:26px;color:var(--sol)}
+.simb.sel{background:var(--rojo)}
+.simb.sel b,.simb.fija b{color:var(--hueso)}
+.letras{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.letras button{border:0;border-radius:8px;background:var(--hueso);color:var(--noche);font:700 24px/1 var(--titulo);height:46px}
+.letras button.usada{background:#98a2c9}
+.tiempo{height:12px;border-radius:6px;background:var(--noche);overflow:hidden}
+.tiempo i{display:block;height:100%;background:var(--sol);transform-origin:left}
+.vf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vf button{height:84px;border:0;border-radius:12px;font:700 28px/1 var(--titulo);background:var(--hueso);color:var(--noche)}
+.digitos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.digitos button{border:0;border-radius:10px;background:var(--noche);color:var(--sol);font:700 46px/1 var(--titulo);height:112px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:8px 0}
+.digitos small{font:700 16px/1 var(--texto);color:var(--hueso)}
+#capa{position:fixed;inset:0;z-index:20;background:#111a3df2;display:none;place-items:center;padding:20px}
+#capa.on{display:grid}
+#capa form{width:100%;max-width:360px}
+#confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;border-radius:0;z-index:4}
+#girar{display:none;position:fixed;inset:0;z-index:30;background:var(--noche);place-items:center;text-align:center;font:700 32px/1.1 var(--titulo);padding:24px}
+@media (min-width:560px) and (max-height:480px){#girar{display:grid}}
+@media (max-height:700px){main{padding-top:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom));gap:11px}h1{font-size:50px}h2{font-size:31px}.opcion{min-height:46px;padding:9px 12px}.dichos li{padding:9px 12px}}
+@media (prefers-reduced-motion:reduce){.tarjeta{animation:none}button:active{transform:none}}
+</style>
+</head>
+<body>
+<svg id="valle" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 70 40l60 45 80-70 90 80 50-35 50 40v110H0z" fill="#1f2d61"/><path d="M0 140 90 95l80 40 110-50 120 55v60H0z" fill="#1a2654"/></svg>
+<div id="app">
+  <div id="marcador"><span>MATEO</span><span id="piedras" role="img"></span><span>GOLIAT</span></div>
+  <main id="m"></main>
+</div>
+<div id="capa"></div>
+<div id="girar">Pon el celular derecho para seguir jugando</div>
+<script>
+"use strict";
+/* ============ LO QUE PUEDES EDITAR ============
+   Si cambias una palabra o un número, cámbialo también en papelitos.html */
+const CLAVE_MAESTRA = "EFRATA24";   // mantén apretado el marcador 2 segundos para usarla
+const MENSAJE_FINAL = "Tu nombre viene del hebreo y significa «regalo de Dios». Así que el regalo más importante de esta casa no estaba en la lavandería. Feliz Navidad, Mateo.";
+const TRIVIA = [
+  {p:"¿Qué profeta anunció que el Mesías nacería en Belén?", o:["Isaías","Jeremías","Miqueas","Malaquías"], c:2, a:"Es un profeta menor. Su libro viene justo después de Jonás."},
+  {p:"¿Cuántos años tenía José cuando empezó a contar sus sueños y sus hermanos lo odiaron?", r:["17","DIECISIETE"], num:true, a:"Génesis 37:2 lo dice. Es una edad que conoces muy bien."},
+  {p:"¿A quién eligieron los apóstoles para ocupar el lugar de Judas?", o:["Bernabé","Matías","Silas","Timoteo"], c:1, a:"Lo echaron a la suerte entre dos. Está en Hechos 1."},
+  {p:"¿Quién fue obligado a cargar la cruz de Jesús?", r:["SIMON","SIMONDECIRENE","SIMONCIRENEO","SIMONELCIRENEO","CIRENEO","ELCIRENEO"], a:"Venía del campo y era de Cirene. Está en Marcos 15:21."},
+  {p:"¿Qué rey vio una mano escribiendo en la pared?", o:["Nabucodonosor","Darío","Ciro","Belsasar"], c:3, a:"Estaba en un banquete, tomando en las copas del templo. Está en Daniel 5."},
+  {p:"¿En qué isla estaba Juan cuando recibió la visión del Apocalipsis?", r:["PATMOS","ISLADEPATMOS","ISLAPATMOS"], a:"Empieza con P. Está en Apocalipsis 1:9."},
+  {p:"¿En qué ciudad llamaron «cristianos» a los discípulos por primera vez?", o:["Antioquía","Jerusalén","Roma","Éfeso"], c:0, a:"Bernabé y Saulo enseñaron ahí un año entero. Está en Hechos 11:26."}
+];
+const ORDEN = [   // cada lista va en el orden correcto; el juego la desordena
+  {t:"Antiguo Testamento", e:["El diluvio","José gobierna en Egipto","El cruce del Mar Rojo","Caen los muros de Jericó","Sansón derriba el templo filisteo","Salomón construye el templo","Elías desafía a los profetas de Baal"]},
+  {t:"Nuevo Testamento", e:["Jesús es bautizado en el Jordán","Jesús resucita a Lázaro","La última cena","Pedro niega a Jesús","El camino a Emaús","Pentecostés","Saulo queda ciego camino a Damasco"]}
+];
+const VERSICULO = {t:"LAMPARA ES A MIS PIES TU PALABRA", d:"ES", x:"ONDCG", cita:"Salmo 119:105"};
+const QUIEN = [
+  {r:["GEDEON"], n:"Gedeón", d:["Me escondía para trillar el trigo, y un ángel me llamó «valiente».","Pedí una señal con un vellón de lana. Dos veces.","Vencí con 300 hombres, trompetas y cántaros.","Mi historia empieza en Jueces 6."]},
+  {r:["RUT","RUTH"], n:"Rut", d:["Quedé viuda y dejé mi tierra, Moab.","No quise abandonar a mi suegra.","Recogí espigas en el campo de Booz.","Un libro de la Biblia lleva mi nombre."]},
+  {r:["NICODEMO"], n:"Nicodemo", d:["Soy fariseo y fui a ver a Jesús de noche.","Le pregunté cómo puede nacer un hombre siendo viejo.","Llevé mirra y áloes para su sepultura.","Búscame en Juan 3."]},
+  {r:["ESTEBAN","SANESTEBAN"], n:"Esteban", d:["Me eligieron junto a otros seis para servir a las mesas.","Mientras me acusaban, mi rostro parecía el de un ángel.","Morí apedreado, y Saulo lo aprobaba.","Búscame en Hechos 6 y 7."]},
+  {r:["MATEO","LEVI","SANMATEO","MATEOLEVI"], n:"Mateo", d:["Jesús me dijo «Sígueme», y me levanté y lo seguí.","Lo invité a comer a mi casa y los fariseos reclamaron.","Cobraba impuestos.","Te llamas igual que yo."]}
+];
+const VF = [
+  {p:"La Biblia dice que los magos que visitaron a Jesús eran tres.", v:false, a:"Mateo 2 habla de tres regalos, pero nunca dice cuántos magos eran."},
+  {p:"El Génesis dice que el fruto prohibido era una manzana.", v:false, a:"Solo habla del fruto del árbol. Nunca dice cuál era."},
+  {p:"Matusalén vivió 969 años.", v:true, a:"Está en Génesis 5:27."},
+  {p:"Moisés entró a la Tierra Prometida junto a Josué.", v:false, a:"La vio desde el monte Nebo y murió ahí. Está en Deuteronomio 34."},
+  {p:"Pablo fue uno de los doce discípulos que caminaron con Jesús.", v:false, a:"Se convirtió después de la resurrección, camino a Damasco."},
+  {p:"Jonás estuvo tres días y tres noches dentro del pez.", v:true, a:"Está en Jonás 1:17."},
+  {p:"El arca de Noé se detuvo sobre los montes de Ararat.", v:true, a:"Está en Génesis 8:4."},
+  {p:"En el evangelio de Juan, la primera señal de Jesús fue en una boda.", v:true, a:"Convirtió el agua en vino en Caná. Está en Juan 2:11."},
+  {p:"Pedro también caminó sobre el agua.", v:true, a:"Hasta que miró el viento y se asustó. Está en Mateo 14:29."},
+  {p:"«Ayúdate, que yo te ayudaré» es un versículo de la Biblia.", v:false, a:"Es un refrán. No está en ninguna parte de la Biblia."},
+  {p:"Salomón era hijo de David y Betsabé.", v:true, a:"Está en 2 Samuel 12:24."},
+  {p:"Dalila le cortó el pelo a Sansón con sus propias manos.", v:false, a:"Llamó a un hombre para que lo hiciera. Está en Jueces 16:19."}
+];
+const PISTAS = [
+  {t:"Una viuda de Sarepta le hizo pan a Elías, y la harina de su tinaja no se acabó. Busca donde se guarda la harina en tu casa.", a:"Cocina, al lado de la harina.", c:"BETEL"},
+  {t:"Naamán se metió siete veces al Jordán y salió limpio. Tú no necesitas ir tan lejos.", a:"Baño, en la ducha, detrás del shampoo.", c:"SELAH"},
+  {t:"Marta corría de un lado a otro, y María se sentó a escuchar a la visita. Busca donde se habría sentado María en tu casa.", a:"Living, debajo de un cojín del sillón.", c:"MARANATA"},
+  {t:"Es el primer mandamiento con promesa: Efesios 6:2. Busca donde apoyan la cabeza las dos personas de las que habla.", a:"Pieza de tus papás, debajo de una almohada.", c:"EBENEZER"},
+  {t:"Samuel oyó su nombre en la noche y se levantó corriendo, pero Elí lo mandó siempre de vuelta al mismo lugar. Anda tú también.", a:"Elí le decía «vuelve y acuéstate». Tu pieza, debajo de tu colchón.", c:"EMANUEL"}
+];
+const CAJA = "41738";             // los cinco números de las piedras, en orden
+const PISTA_FINAL = {t:"Isaías 1:18 habla de manchas rojas como la grana que quedan blancas como la nieve. En tu casa hay un lugar para eso. Ahí está tu regalo.", a:"La lavandería."};
+/* ============ FIN DE LO EDITABLE ============ */
+
+const $=(s,e=document)=>e.querySelector(s), m=$("#m"), N=PISTAS.length;
+const TIT=["Lo que está escrito","Cada cosa a su tiempo","El versículo escondido","¿Quién soy?","Verdadero o falso"];
+const LS="regalo-mateo";
+let S={i:0,f:"portada"};
+try{const g=JSON.parse(localStorage.getItem(LS)); if(g&&g.i>=0&&g.i<=N&&g.f)S=g;}catch(e){}
+const guarda=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+let limpiezas=[];
+const limpiar=()=>{limpiezas.forEach(f=>f());limpiezas=[]};
+const luego=(f,ms)=>{const t=setTimeout(f,ms);limpiezas.push(()=>clearTimeout(t))};
+const norm=s=>s.toUpperCase().normalize("NFD").replace(/[^A-Z0-9]/g,"");
+const mezcla=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function pon(h){limpiar();m.innerHTML=h;scrollTo(0,0);marcador()}
+function marcador(){
+  const p=$("#piedras");p.innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<S.i?"si":""}"></i>`).join("");
+  p.setAttribute("aria-label",`${S.i} de ${N} piedras`);
+}
+
+/* sonido */
+let ac;
+function nota(f,d=.12,t=0,tipo="triangle",v=.15){
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;
+    o.type=tipo;o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.001,n+d);
+    o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d);}catch(e){}
+}
+const bien=()=>[523,659,784].forEach((f,i)=>nota(f,.18,i*.08));
+const mal=()=>{nota(170,.25,0,"sawtooth",.08);navigator.vibrate&&navigator.vibrate(120)};
+const golazo=()=>[523,523,523,698,880].forEach((f,i)=>nota(f,i>2?.4:.12,i*.13));
+const pito=()=>{nota(2100,.15,0,"square",.05);nota(2100,.45,.2,"square",.05)};
+
+/* Goliat */
+const GOLIAT=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 130" width="240" height="260">
+<path d="M8 130q2-30 34-34h36q32 4 34 34z" fill="#b9772f"/><path d="M42 96h36l-18 22z" fill="#c98f62"/>
+<path d="M22 130q0-14 6-22M98 130q0-14-6-22" stroke="#7d4a17" stroke-width="4" fill="none"/>
+<path d="M28 40h64v32q-4 32-32 34Q32 104 28 72z" fill="#d79c6e"/>
+<path d="M28 68q10 8 20 6 12-4 24 0 10 2 20-6 2 44-32 48Q26 112 28 68z" fill="#2a1a16"/>
+<path d="M48 85q12-7 24 0-12 6-24 0z" fill="#f3f1ea"/>
+<path d="M24 78V38Q28 10 60 10t36 28v40l-10-6V38H34v34z" fill="#d9943f"/><path d="M24 34h72v7H24z" fill="#7d4a17"/>
+<path d="M54 12Q50 2 30 4 44-4 62 0q24 2 34 16-14-6-30-4z" fill="#c8372d"/>
+<path d="m38 58 17 6M82 58l-17 6" stroke="#2a1a16" stroke-width="5" stroke-linecap="round"/>
+<circle cx="47" cy="67" r="3.500" fill="#2a1a16"/><circle cx="73" cy="67" r="3.500" fill="#2a1a16"/>
+<path d="m60 64 6 13H54z" fill="#b87a4d"/></svg>`;
+const imgG=new Image();imgG.src="data:image/svg+xml,"+encodeURIComponent(GOLIAT);
+const goliat=()=>GOLIAT.replace("<svg ",'<svg class="goliat" aria-hidden="true" ');
+
+function bucle(cv,W,H,fn){
+  const d=Math.min(3,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;cv.style.aspectRatio=W+"/"+H;
+  const c=cv.getContext("2d");c.scale(d,d);let u=performance.now(),vivo=true;
+  (function t(n){if(!vivo)return;const dt=Math.max(0,Math.min(.034,(n-u)/1000));u=n;fn(c,dt);requestAnimationFrame(t)})(u);
+  const fin=()=>vivo=false;limpiezas.push(fin);return fin;
+}
+
+/* flujo */
+function ir(f,i=S.i){S={i,f};guarda();render()}
+function render(){
+  if(S.f==="portada")return portada();
+  if(S.f==="juego")return S.i>=N?caja():previa();
+  if(S.f==="pista")return pista();
+  if(S.f==="goliat")return desafio();
+  if(S.f==="regalo")return regalo();
+  fin();
+}
+function portada(){
+  pon(`<h1>Cinco Piedras</h1>${goliat()}
+  <p>Mateo, Goliat tiene tu regalo de Navidad y nadie en la casa se atreve a pelear con él.</p>
+  <p>David no usó armadura. Eligió cinco piedras del arroyo y fue a su encuentro. Las tuyas están escondidas en la casa: cada misión te lleva a una.</p>
+  <button class="boton abajo" id="b">Acepto el desafío</button>`);
+  $("#b").onclick=()=>{bien();ir("juego",0)};
+}
+const EXPL=[
+  "Siete preguntas. Si fallas, te digo dónde está la respuesta. Puedes usar una Biblia, pero no Google.",
+  "Toca los hechos en el orden en que ocurrieron. Son dos rondas. Con tres errores, la ronda empieza de nuevo.",
+  "Cada símbolo es una letra. Descifra el versículo completo.",
+  "Cinco personajes te hablan. Mientras menos pistas pidas, mejor.",
+  "Doce frases y diez segundos para cada una. Puedes fallar tres. Ojo: varias cosas que todos repiten no están en la Biblia."
+];
+function previa(){
+  pon(`<h2>Misión ${S.i+1}: ${TIT[S.i]}</h2><p>${EXPL[S.i]}</p><button class="boton abajo" id="b">Empezar</button>`);
+  $("#b").onclick=()=>[trivia,()=>orden(0),cifrado,()=>quien(0,0),vf][S.i]();
+}
+function ganar(txt,sub="Goliat dio un paso atrás. Ya sabes dónde buscar la próxima piedra."){
+  golazo();pon(`<h1>${txt}</h1><p>${sub}</p><button class="boton abajo" id="b">Ver la pista</button>`);
+  $("#b").onclick=()=>ir("pista");
+}
+function perder(txt,sub,otra){
+  mal();pon(`<h2>${txt}</h2>${goliat()}<p>${sub}</p><button class="boton abajo" id="b">Intentar de nuevo</button>`);
+  $("#b").onclick=otra;
+}
+function pista(){
+  const p=PISTAS[S.i];
+  pon(`<div class="tarjeta">${p.t}</div>
+  <form id="f"><label for="c">Encuentra el papelito y escribe la palabra de la piedra:</label>
+  <input class="campo" id="c" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go">
+  <button class="boton">Tomar la piedra</button><div class="aviso" id="a" role="status"></div></form>
+  <button class="boton sec" id="h">Necesito ayuda</button>`);
+  $("#f").onsubmit=e=>{e.preventDefault();const v=norm($("#c").value);
+    if(v===p.c){golazo();piedra()}
+    else{mal();$("#a").textContent=PISTAS.some(q=>q.c===v)?"Esa piedra es de otra misión. Déjala donde estaba.":"Esa no es la palabra. Revisa letra por letra."}};
+  $("#h").onclick=e=>{e.target.outerHTML=`<p class="ayuda">${p.a}</p>`};
+}
+function piedra(){
+  const i=S.i+1;S={i,f:"juego"};guarda();
+  pon(`<h1>${i<N?"Tienes "+i+(i>1?" piedras":" piedra"):"Las cinco piedras son tuyas"}</h1><p>${i<N?"Guarda el papelito. Vas a necesitar su número al final.":"Junta los cinco papelitos. Goliat te está esperando."}</p>
+  <button class="boton abajo" id="b">${i<N?"Siguiente misión":"Ir donde Goliat"}</button>`);
+  confeti(2);$("#b").onclick=render;
+}
+
+/* 1 trivia */
+function trivia(n=0){
+  if(n>=TRIVIA.length)return ganar("Bien contestado");
+  const q=TRIVIA[n];
+  pon(`<p>Pregunta ${n+1} de ${TRIVIA.length}</p><h2>${q.p}</h2>`+(q.o?`<div class="opciones trivia">${q.o.map((o,i)=>`<button class="opcion" data-i="${i}">${o}</button>`).join("")}</div>`
+   :`<form id="f"><input class="campo" id="c" aria-label="Respuesta" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" ${q.num?'inputmode="numeric"':""}><button class="boton">Responder</button></form>`)
+   +`<div class="aviso" id="a" role="status"></div>`);
+  const ok=()=>{bien();trivia(n+1)}, no=()=>{mal();$("#a").textContent=q.a};
+  if(q.o)m.querySelectorAll(".opcion").forEach(b=>b.onclick=()=>{if(+b.dataset.i===q.c)ok();else{b.classList.add("mal");b.disabled=true;no()}});
+  else $("#f").onsubmit=e=>{e.preventDefault();q.r.includes(norm($("#c").value))?ok():no()};
+}
+
+/* 2 orden cronológico */
+function orden(r){
+  if(r>=ORDEN.length)return ganar("Todo en su tiempo");
+  const q=ORDEN[r];let k=0,err=0;
+  pon(`<h2>${q.t}</h2><p>¿Qué pasó primero? Toca los hechos en orden.</p>
+  <div class="opciones">${mezcla(q.e).map(e=>`<button class="opcion">${e}</button>`).join("")}</div><div class="aviso" id="a" role="status">Errores: 0 de 3</div>`);
+  m.querySelectorAll(".opcion").forEach(b=>b.onclick=()=>{
+    if(err>=3||b.classList.contains("ok"))return;
+    if(b.textContent===q.e[k]){k++;b.classList.add("ok");b.textContent=k+". "+b.textContent;nota(330+k*60,.12);
+      if(k===q.e.length){luego(bien,150);luego(()=>orden(r+1),1300)}}
+    else{err++;mal();b.classList.add("mal");luego(()=>b.classList.remove("mal"),500);$("#a").textContent=`Errores: ${err} de 3`;
+      if(err>=3)luego(()=>perder("Se te enredó la historia","La ronda empieza de nuevo, con los hechos en otro lugar.",()=>orden(r)),700)}
+  });
+}
+
+/* 3 versículo cifrado */
+function cifrado(){
+  const F=VERSICULO.t,dadas=[...VERSICULO.d];
+  const L=[...new Set(F.replace(/ /g,""))],G=["m12 2 3 6.6 7 .8-5.200 4.800L18.200 21 12 17.500 5.800 21l1.400-6.800L2 9.400l7-.8z","M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5 4.800 3.500L15 16H9l-1.800-5.500z","m12 2 6 8h-3l5 7h-6v5h-4v-5H4l5-7H6z","M3 8h8v5H3zM13 8h8v5h-8zM4 15h7v7H4zM13 15h7v7h-7zM12 7 7 2 5 6zM12 7l5-5 2 4z","M6 3h12v6a6 6 0 0 1-5 6v3h4v3H7v-3h4v-3a6 6 0 0 1-5-6zM2 5h3v5zM19 5h3l-3 5z","m12 21-8.500-8.500A5.200 5.200 0 0 1 12 6a5.200 5.200 0 0 1 8.500 6.500z","M16 3a9.500 9.500 0 1 0 5 13 9 9 0 0 1-5-13z","M14 2 4 14h6l-1 8 11-13h-7z","M5 2h2v1l13 5-13 5v9H5z","M12 2a7 7 0 0 1 7 7v6l2 3H3l2-3V9a7 7 0 0 1 7-7zM9 20h6a3 3 0 0 1-6 0z","M7 3h10v18H7z","m12 3 10 9h-3v9h-5v-6h-4v6H5v-9H2z","M12 2c4 6 7 9 7 13a7 7 0 0 1-14 0c0-4 3-7 7-13z","M8 3a4 3 0 0 0 8 0l6 4-3 5-2-1v10H7V11l-2 1-3-5z"];
+  G[1]=G[12];G[4]=G[11];
+  const s=Object.fromEntries(L.map((l,i)=>[l,`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="${G[i]}"/></svg>`]));
+  const r={};dadas.forEach(l=>r[l]=l);let sel=L.find(l=>!r[l]);
+  const tecl=L.filter(l=>!dadas.includes(l)).concat(...VERSICULO.x).sort();
+  pon(`<h2>Descifra el versículo</h2><p>Toca un símbolo y elige su letra.</p>
+   <div class="frase" id="fr"></div><div class="aviso" id="a" role="status"></div><div class="letras" id="le"></div><button class="boton sec" id="h">Regálame una letra</button>`);
+  const pinta=()=>{
+    $("#fr").innerHTML=F.split(" ").map(p=>`<div class="palabra">${[...p].map(l=>`<button class="simb ${dadas.includes(l)?"fija":""} ${l===sel?"sel":""}" data-l="${L.indexOf(l)}" aria-label="símbolo ${L.indexOf(l)+1}, ${r[l]||"vacío"}"><b>${r[l]||""}</b>${s[l]}</button>`).join("")}</div>`).join("");
+    $("#le").innerHTML=tecl.map(l=>`<button class="${Object.values(r).includes(l)?"usada":""}">${l}</button>`).join("");
+    m.querySelectorAll(".simb").forEach(b=>b.onclick=()=>{const l=L[b.dataset.l];if(!dadas.includes(l)){sel=l;pinta()}});
+    m.querySelectorAll("#le button").forEach(b=>b.onclick=()=>{
+      const x=b.textContent;for(const q in r)if(r[q]===x)delete r[q];r[sel]=x;nota(440,.06);avanza()});
+  };
+  const avanza=()=>{
+    const v=L.find(l=>!r[l]);$("#a").textContent="";
+    if(v)sel=v;else if(L.every(l=>r[l]===l)){pinta();bien();return luego(()=>ganar(VERSICULO.cita,"Lo descifraste. Goliat dio un paso atrás. Ya sabes dónde buscar la próxima piedra."),1600)}
+    else{mal();$("#a").textContent="Casi. Hay letras que no calzan."}
+    pinta()};
+  $("#h").onclick=()=>{const l=L.find(l=>r[l]!==l);if(!l)return;for(const q in r)if(r[q]===l)delete r[q];r[l]=l;dadas.push(l);avanza()};
+  pinta();
+}
+
+/* 4 quién soy */
+function quien(n,tot){
+  if(n>=QUIEN.length)return ganar("Los conoces a todos",`Usaste ${tot} pistas de ${QUIEN.length*4}. Ya sabes dónde buscar la próxima piedra.`);
+  const q=QUIEN[n];let k=1;
+  pon(`<p>Personaje ${n+1} de ${QUIEN.length}</p><h2>¿Quién soy?</h2><ul class="dichos" id="d"></ul>
+  <form id="f"><input class="campo" id="c" aria-label="Nombre del personaje" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="boton">Responder</button>
+  <div class="aviso" id="a" role="status"></div></form><button class="boton sec" id="h">Otra pista</button>`);
+  const pinta=()=>{$("#d").innerHTML=q.d.slice(0,k).map(x=>`<li>${x}</li>`).join("");if(k>=q.d.length)$("#h").hidden=true};
+  const mas=()=>{if(k<q.d.length){k++;pinta()}};
+  $("#h").onclick=()=>{nota(440,.06);mas()};
+  $("#f").onsubmit=e=>{e.preventDefault();const v=norm($("#c").value);if(!v)return;
+    if(q.r.includes(v)){bien();$("#a").textContent=`Sí, soy ${q.n}.`;m.querySelectorAll("button").forEach(b=>b.disabled=true);luego(()=>quien(n+1,tot+k),1100)}
+    else{mal();$("#a").textContent=k<q.d.length?"No soy ese. Aquí va otra pista.":"No soy ese. Lee todas las pistas de nuevo.";$("#c").select();mas()}};
+  pinta();
+}
+
+/* 5 verdadero o falso */
+function vf(seg=10){
+  const Q=mezcla(VF);let n=0,err=0;
+  const sig=()=>{
+    if(n>=Q.length)return ganar("No te engañan fácil");
+    const q=Q[n];let t=seg,ya=false;
+    pon(`<p>Frase ${n+1} de ${Q.length}. Errores: ${err} de 3.</p><div class="tiempo"><i id="ti"></i></div><h2>${q.p}</h2>
+    <div class="vf abajo" id="vf"><button data-v="1">Verdadero</button><button data-v="0">Falso</button></div>`);
+    const resp=v=>{if(ya)return;ya=true;const ok=v===q.v;n++;if(!ok)err++;ok?bien():mal();
+      const h=document.createElement("div");h.className="tarjeta";h.setAttribute("role","status");
+      h.textContent=(ok?"Correcto. ":v===null?"Se acabó el tiempo. ":"No. ")+`Es ${q.v?"verdadero":"falso"}. ${q.a}`;
+      const b=document.createElement("button");b.className="boton abajo";b.textContent="Seguir";
+      b.onclick=()=>err>3?perder("Demasiados errores",`Llegaste a la frase ${n} de ${Q.length}. Las frases son las mismas, así que lo que leíste te sirve.`,()=>vf(seg+3)):sig();
+      $("#vf").replaceWith(h,b)};
+    m.querySelectorAll("#vf button").forEach(b=>b.onclick=()=>resp(b.dataset.v==="1"));
+    let u=performance.now(),vivo=true;limpiezas.push(()=>vivo=false);
+    (function tic(a){if(!vivo||ya)return;t-=Math.max(0,Math.min(.1,(a-u)/1000));u=a;$("#ti").style.transform=`scaleX(${Math.max(0,t/seg)})`;
+      if(t<=0)resp(null);else requestAnimationFrame(tic)})(u);
+  };
+  sig();
+}
+
+/* final */
+function caja(){
+  const d=Array(N).fill(0);
+  pon(`<h2>Arma tu honda</h2><p>Pon el número de cada piedra, en el orden de las misiones. Toca cada casilla para cambiarla.</p>
+  <div class="digitos">${d.map((_,i)=>`<button aria-label="Piedra ${i+1}"><small>${i+1}</small><span>0</span></button>`).join("")}</div>
+  <div class="aviso" id="a" role="status"></div><button class="boton" id="b">Salir al valle</button>`);
+  m.querySelectorAll(".digitos button").forEach((b,i)=>b.onclick=()=>{d[i]=(d[i]+1)%10;$("span",b).textContent=d[i];nota(500,.03)});
+  $("#b").onclick=()=>{const n=d.filter((x,i)=>x==CAJA[i]).length;
+    if(n===N){golazo();ir("goliat")}else{mal();$("#a").textContent=`Tienes ${n} de ${N} en su lugar.`}};
+}
+function desafio(){
+  pon(`<h2>El valle de Ela</h2>${goliat()}<p>Tienes cinco piedras, pero basta una en la frente.</p>
+  <p>Pon el dedo en la pantalla, arrastra hacia atrás y suelta. Fíjate en el escudo: cuando Goliat lo levanta, no hay tiro que pase.</p>
+  <button class="boton abajo" id="b">Pelear</button>`);
+  $("#b").onclick=()=>honda();
+}
+function honda(fac=1){
+  const W=360,H=440,DX=52,DY=352,GR=620;
+  pon(`<h2>A la frente</h2><canvas id="cv"></canvas><div class="aviso" id="a" role="status">Arrastra hacia atrás y suelta</div>`);
+  const cv=$("#cv");let t=0,quedan=5,p=null,ini=null,act=null,cae=0,listo=false;
+  const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*W,y:(e.clientY-r.top)/r.height*H}};
+  const vel=()=>{let x=(ini.x-act.x)*7,y=(ini.y-act.y)*7;const v=Math.hypot(x,y),k=v>800?800/v:1;return{x:x*k,y:y*k}};
+  const soltar=()=>{if(ini&&!p&&!listo){const v=vel();if(Math.hypot(v.x,v.y)>150){p={x:DX+14,y:DY-52,vx:v.x,vy:v.y};quedan--;nota(260,.1)}}ini=act=null};
+  cv.onpointerdown=e=>{if(p||listo)return;try{cv.setPointerCapture(e.pointerId)}catch(_){}ini=act=pos(e)};
+  cv.onpointermove=e=>{if(ini)act=pos(e)};cv.onpointerup=soltar;cv.onpointercancel=()=>{ini=act=null};
+  const dice=x=>{const a=$("#a");if(a)a.textContent=x+(listo?"":quedan===1?" Te queda 1 piedra.":` Te quedan ${quedan} piedras.`)};
+  const falla=x=>{p=null;if(!quedan){listo=true;dice(x);luego(()=>perder("Te quedaste sin piedras","Goliat se ríe. Recoge las piedras y prueba otra vez: ahora va a levantar menos el escudo.",()=>honda(fac+.35)),1100)}else dice(x)};
+  bucle(cv,W,H,(c,dt)=>{
+    t+=dt;if(cae)cae=Math.min(1,cae+dt*1.3);
+    const gx=278+14*Math.sin(t*.9),gy=150+4*Math.sin(t*3.2),ciclo=t%(2.6+fac*.4),arriba=!cae&&ciclo<1.1/fac,sy=arriba?gy+2:gy+120;
+    if(p&&!cae){for(let q=0;q<4&&p;q++){const h=dt/4;p.vy+=GR*h;p.x+=p.vx*h;p.y+=p.vy*h;
+      if(arriba&&Math.abs(p.x-(gx-34))<20&&Math.abs(p.y-sy)<46){nota(900,.2,0,"square",.05);falla("Dio en el escudo.")}
+      else if(Math.hypot(p.x-gx,p.y-gy)<17+fac*4){p=null;listo=true;cae=.01;golazo();dice("¡En la frente!");luego(()=>ir("regalo"),2000)}
+      else if(p.x>gx-46&&p.x<gx+46&&p.y>gy+22&&p.y<DY+20){nota(700,.12,0,"square",.05);falla("Rebotó en la armadura.")}
+      else if(p.x>W+20||p.x<-20||p.y>DY+30)falla("Pasó de largo.")}}
+    c.fillStyle="#f08a4b";c.fillRect(0,0,W,H);c.fillStyle="#ffc145";c.beginPath();c.arc(120,190,44,0,7);c.fill();
+    c.fillStyle="#a8483f";c.beginPath();c.moveTo(0,230);c.lineTo(80,170);c.lineTo(170,250);c.lineTo(270,150);c.lineTo(W,220);c.lineTo(W,H);c.lineTo(0,H);c.fill();
+    c.fillStyle="#5b2a3c";c.fillRect(0,DY+6,W,H);
+    /* Goliat */
+    c.save();c.translate(gx,DY+10);c.rotate(cae*cae*1.5);c.translate(-gx,-DY-10);
+    c.fillStyle="#d79c6e";c.fillRect(gx-30,DY-40,20,50);c.fillRect(gx+10,DY-40,20,50);
+    c.fillStyle="#7d4a17";c.fillRect(gx-32,DY-22,24,32);c.fillRect(gx+8,DY-22,24,32);
+    c.fillStyle="#b9772f";c.fillRect(gx-42,gy+55,84,DY-gy-85);c.fillStyle="#7d4a17";for(let y=gy+70;y<DY-40;y+=14)c.fillRect(gx-42,y,84,3);
+    c.drawImage(imgG,gx-54,gy-46,108,117);
+    c.strokeStyle="#2a1a16";c.lineWidth=5;c.beginPath();c.moveTo(gx+54,gy-70);c.lineTo(gx+54,DY+8);c.stroke();
+    c.fillStyle="#7d4a17";c.beginPath();c.ellipse(gx-34,sy,20,44,0,0,7);c.fill();c.fillStyle="#ffc145";c.beginPath();c.ellipse(gx-34,sy,7,15,0,0,7);c.fill();
+    c.restore();
+    /* David */
+    c.fillStyle="#f3f1ea";c.beginPath();c.moveTo(DX-9,DY-38);c.lineTo(DX+9,DY-38);c.lineTo(DX+14,DY-8);c.lineTo(DX-14,DY-8);c.fill();
+    c.fillStyle="#d79c6e";c.fillRect(DX-9,DY-8,6,16);c.fillRect(DX+3,DY-8,6,16);c.beginPath();c.arc(DX,DY-47,10,0,7);c.fill();
+    c.fillStyle="#2a1a16";c.beginPath();c.arc(DX-1,DY-50,10,3.1,6.3);c.fill();
+    if(!p&&quedan&&!listo){const a=ini?t*16:t*5,ox=DX+14,oy=DY-52,x=ox+Math.cos(a)*18,y=oy+Math.sin(a)*8;
+      c.strokeStyle="#2a1a16";c.lineWidth=2;c.beginPath();c.moveTo(ox,oy);c.lineTo(x,y);c.stroke();roca(c,x,y,6);
+      if(ini){const v=vel();c.fillStyle="#fff";for(let i=1;i<9;i++){const s=i*.045;c.beginPath();c.arc(ox+v.x*s,oy+v.y*s+GR*s*s/2,3.500,0,7);c.fill()}}}
+    if(p)roca(c,p.x,p.y,7);
+    for(let i=0;i<quedan;i++)roca(c,24+i*22,H-34,8);
+  });
+}
+function roca(c,x,y,r){c.fillStyle="#f3f1ea";c.beginPath();c.ellipse(x,y,r*1.15,r*.9,0,0,7);c.fill();c.lineWidth=1.5;c.strokeStyle="#111a3d";c.stroke()}
+function regalo(){
+  pon(`<h1>Cayó Goliat</h1><p>Y nadie más se atrevió a pelear contigo. Esta es la última pista:</p>
+  <div class="tarjeta">${PISTA_FINAL.t}</div>
+  <button class="boton abajo" id="b">Encontré mi regalo</button><button class="boton sec" id="h">Necesito ayuda</button>`);
+  confeti(3);$("#h").onclick=e=>{e.target.outerHTML=`<p class="ayuda">${PISTA_FINAL.a}</p>`};
+  $("#b").onclick=()=>{golazo();ir("fin")};
+}
+function fin(){
+  pon(`<h1>Ganaste, Mateo</h1>
+  <svg viewBox="0 0 120 120" style="width:190px;align-self:center;margin:auto 0" aria-hidden="true"><path d="m60 4 9 38 27-18-18 27 38 9-38 9 18 27-27-18-9 38-9-38-27 18 18-27-38-9 38-9-18-27 27 18z" fill="#ffc145"/></svg>
+  <p class="tarjeta">${MENSAJE_FINAL}</p>`);
+  confeti(9);
+}
+function confeti(seg){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const cv=document.createElement("canvas");cv.id="confeti";document.body.append(cv);
+  const W=innerWidth,H=innerHeight,C=["#ffc145","#c8372d","#f3f1ea"];let t=0;
+  const P=Array.from({length:110},()=>({x:Math.random()*W,y:-Math.random()*H,v:160+Math.random()*200,a:Math.random()*6,c:C[Math.floor(Math.random()*3)]}));
+  bucle(cv,W,H,(c,dt)=>{t+=dt;c.clearRect(0,0,W,H);P.forEach(p=>{p.y+=p.v*dt;p.a+=dt*5;if(p.y>H&&t<seg)p.y=-20;
+    c.save();c.translate(p.x+Math.sin(p.a)*12,p.y);c.rotate(p.a);c.fillStyle=p.c;c.fillRect(-5,-3,10,6);c.restore()})});
+  cv.style.aspectRatio="auto";limpiezas.push(()=>cv.remove());
+}
+
+/* panel de quien organiza: mantener apretado el marcador */
+let tm;const mk=$("#marcador"),capa=$("#capa");
+mk.onpointerdown=()=>tm=setTimeout(()=>{
+  capa.innerHTML=`<form><h2>Clave de quien organiza</h2><input class="campo" id="k" aria-label="Clave" autocomplete="off">
+  <button class="boton" value="s">Saltar este paso</button><button class="boton sec" value="r">Reiniciar todo</button><button class="boton sec" type="button" id="x">Cerrar</button></form>`;
+  capa.classList.add("on");const cierra=()=>capa.classList.remove("on");$("#x").onclick=cierra;
+  $("form",capa).onsubmit=e=>{e.preventDefault();if(norm($("#k").value)!==CLAVE_MAESTRA)return mal();cierra();
+    if(e.submitter&&e.submitter.value==="r")return ir("portada",0);
+    if(S.f==="portada")ir("juego",0);else if(S.f==="juego")ir(S.i>=N?"goliat":"pista");else if(S.f==="pista")ir("juego",S.i+1);else if(S.f==="goliat")ir("regalo");else ir("fin")};
+},2000);
+["pointerup","pointerleave","pointercancel"].forEach(e=>mk.addEventListener(e,()=>clearTimeout(tm)));
+mk.oncontextmenu=e=>e.preventDefault();
+render();
+</script>
+</body>
+</html>
