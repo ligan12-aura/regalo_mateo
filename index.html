@@ -94,23 +94,23 @@ canvas{width:100%;border-radius:12px;display:block;touch-action:none}
 const CLAVE_MAESTRA = "EFRATA24";   // mantén apretado el marcador 2 segundos para usarla
 const MENSAJE_FINAL = "Tu nombre viene del hebreo y significa «regalo de Dios». Así que el regalo más importante de esta casa no estaba en la lavandería. Feliz Navidad, Mateo.";
 const TRIVIA = [
-  {p:"¿Qué profeta anunció que el Mesías nacería en Belén?", o:["Isaías","Jeremías","Miqueas","Malaquías"], c:2, a:"Es un profeta menor. Su libro viene justo después de Jonás."},
+  {p:"¿A qué profeta lanzaron al foso de los leones?", o:["Elías","Jeremías","Daniel","Jonás"], c:2, a:"Lo castigaron por seguir orando tres veces al día. Un libro de la Biblia lleva su nombre."},
   {p:"¿Cuántos años tenía José cuando empezó a contar sus sueños y sus hermanos lo odiaron?", r:["17","DIECISIETE"], num:true, a:"Génesis 37:2 lo dice. Es una edad que conoces muy bien."},
-  {p:"¿A quién eligieron los apóstoles para ocupar el lugar de Judas?", o:["Bernabé","Matías","Silas","Timoteo"], c:1, a:"Lo echaron a la suerte entre dos. Está en Hechos 1."},
-  {p:"¿Quién fue obligado a cargar la cruz de Jesús?", r:["SIMON","SIMONDECIRENE","SIMONCIRENEO","SIMONELCIRENEO","CIRENEO","ELCIRENEO"], a:"Venía del campo y era de Cirene. Está en Marcos 15:21."},
-  {p:"¿Qué rey vio una mano escribiendo en la pared?", o:["Nabucodonosor","Darío","Ciro","Belsasar"], c:3, a:"Estaba en un banquete, tomando en las copas del templo. Está en Daniel 5."},
-  {p:"¿En qué isla estaba Juan cuando recibió la visión del Apocalipsis?", r:["PATMOS","ISLADEPATMOS","ISLAPATMOS"], a:"Empieza con P. Está en Apocalipsis 1:9."},
-  {p:"¿En qué ciudad llamaron «cristianos» a los discípulos por primera vez?", o:["Antioquía","Jerusalén","Roma","Éfeso"], c:0, a:"Bernabé y Saulo enseñaron ahí un año entero. Está en Hechos 11:26."}
+  {p:"¿Qué discípulo dijo que no creería hasta ver las heridas de Jesús?", o:["Pedro","Tomás","Andrés","Felipe"], c:1, a:"Le decían el Dídimo, que significa «gemelo». Está en Juan 20."},
+  {p:"¿A quién obligaron a cargar la cruz de Jesús?", o:["Simón de Cirene","José de Arimatea","Barrabás","Nicodemo"], c:0, a:"Venía llegando del campo. Está en Marcos 15:21."},
+  {p:"¿Qué rey le pidió a Dios sabiduría en vez de riquezas?", o:["Saúl","David","Herodes","Salomón"], c:3, a:"Era hijo de David. Está en 1 Reyes 3."},
+  {p:"¿En qué isla estaba Juan cuando recibió la visión del Apocalipsis?", o:["Creta","Chipre","Patmos","Malta"], c:2, a:"Está en Apocalipsis 1:9."},
+  {p:"¿Cuántos días ayunó Jesús en el desierto?", r:["40","CUARENTA"], num:true, a:"Los mismos días que llovió en el diluvio. Está en Mateo 4:2."}
 ];
 const ORDEN = [   // cada lista va en el orden correcto; el juego la desordena
-  {t:"Antiguo Testamento", e:["El diluvio","José gobierna en Egipto","El cruce del Mar Rojo","Caen los muros de Jericó","Sansón derriba el templo filisteo","Salomón construye el templo","Elías desafía a los profetas de Baal"]},
-  {t:"Nuevo Testamento", e:["Jesús es bautizado en el Jordán","Jesús resucita a Lázaro","La última cena","Pedro niega a Jesús","El camino a Emaús","Pentecostés","Saulo queda ciego camino a Damasco"]}
+  {t:"Antiguo Testamento", e:["El diluvio","José gobierna en Egipto","El cruce del Mar Rojo","Caen los muros de Jericó","Salomón construye el templo"]},
+  {t:"Nuevo Testamento", e:["Jesús es bautizado en el Jordán","La última cena","Pedro niega a Jesús","El Espíritu Santo llega en Pentecostés","Saulo queda ciego camino a Damasco"]}
 ];
-const VERSICULO = {t:"LAMPARA ES A MIS PIES TU PALABRA", d:"ES", x:"ONDCG", cita:"Salmo 119:105"};
+const VERSICULO = {t:"LAMPARA ES A MIS PIES TU PALABRA", d:"ESA", x:"ONDCG", cita:"Salmo 119:105"};
 const QUIEN = [
   {r:["GEDEON"], n:"Gedeón", d:["Me escondía para trillar el trigo, y un ángel me llamó «valiente».","Pedí una señal con un vellón de lana. Dos veces.","Vencí con 300 hombres, trompetas y cántaros.","Mi historia empieza en Jueces 6."]},
   {r:["RUT","RUTH"], n:"Rut", d:["Quedé viuda y dejé mi tierra, Moab.","No quise abandonar a mi suegra.","Recogí espigas en el campo de Booz.","Un libro de la Biblia lleva mi nombre."]},
-  {r:["NICODEMO"], n:"Nicodemo", d:["Soy fariseo y fui a ver a Jesús de noche.","Le pregunté cómo puede nacer un hombre siendo viejo.","Llevé mirra y áloes para su sepultura.","Búscame en Juan 3."]},
+  {r:["ZAQUEO"], n:"Zaqueo", d:["Era rico, pero a la gente no le caía bien.","Era bajo y la multitud no me dejaba ver a Jesús.","Me subí a un árbol para verlo pasar.","Búscame en Lucas 19."]},
   {r:["ESTEBAN","SANESTEBAN"], n:"Esteban", d:["Me eligieron junto a otros seis para servir a las mesas.","Mientras me acusaban, mi rostro parecía el de un ángel.","Morí apedreado, y Saulo lo aprobaba.","Búscame en Hechos 6 y 7."]},
   {r:["MATEO","LEVI","SANMATEO","MATEOLEVI"], n:"Mateo", d:["Jesús me dijo «Sígueme», y me levanté y lo seguí.","Lo invité a comer a mi casa y los fariseos reclamaron.","Cobraba impuestos.","Te llamas igual que yo."]}
 ];
@@ -213,7 +213,7 @@ const EXPL=[
   "Toca los hechos en el orden en que ocurrieron. Son dos rondas. Con tres errores, la ronda empieza de nuevo.",
   "Cada símbolo es una letra. Descifra el versículo completo.",
   "Cinco personajes te hablan. Mientras menos pistas pidas, mejor.",
-  "Doce frases y diez segundos para cada una. Puedes fallar tres. Ojo: varias cosas que todos repiten no están en la Biblia."
+  "Doce frases y quince segundos para cada una. Puedes fallar tres. Ojo: varias cosas que todos repiten no están en la Biblia."
 ];
 function previa(){
   pon(`<h2>Misión ${S.i+1}: ${TIT[S.i]}</h2><p>${EXPL[S.i]}</p><button class="boton abajo" id="b">Empezar</button>`);
@@ -302,7 +302,7 @@ function cifrado(){
 /* 4 quién soy */
 function quien(n,tot){
   if(n>=QUIEN.length)return ganar("Los conoces a todos",`Usaste ${tot} pistas de ${QUIEN.length*4}. Ya sabes dónde buscar la próxima piedra.`);
-  const q=QUIEN[n];let k=1;
+  const q=QUIEN[n];let k=2;
   pon(`<p>Personaje ${n+1} de ${QUIEN.length}</p><h2>¿Quién soy?</h2><ul class="dichos" id="d"></ul>
   <form id="f"><input class="campo" id="c" aria-label="Nombre del personaje" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="boton">Responder</button>
   <div class="aviso" id="a" role="status"></div></form><button class="boton sec" id="h">Otra pista</button>`);
@@ -316,7 +316,7 @@ function quien(n,tot){
 }
 
 /* 5 verdadero o falso */
-function vf(seg=10){
+function vf(seg=15){
   const Q=mezcla(VF);let n=0,err=0;
   const sig=()=>{
     if(n>=Q.length)return ganar("No te engañan fácil");
@@ -351,7 +351,7 @@ function desafio(){
   pon(`<h2>El valle de Ela</h2>${goliat()}<p>Tienes cinco piedras, pero basta una en la frente.</p>
   <p>Pon el dedo en la pantalla, arrastra hacia atrás y suelta. Fíjate en el escudo: cuando Goliat lo levanta, no hay tiro que pase.</p>
   <button class="boton abajo" id="b">Pelear</button>`);
-  $("#b").onclick=()=>honda();
+  $("#b").onclick=()=>honda(1.3);
 }
 function honda(fac=1){
   const W=360,H=440,DX=52,DY=352,GR=620;
